@@ -29,7 +29,8 @@ async def kapa_query(params):
     
     project_id = os.environ.get("KAPA_PROJECT_ID")
     api_key = os.environ.get("KAPA_API_KEY", "").strip()
-    
+    integration_id = os.environ.get("KAPA_INTEGRATION_ID", "").strip()
+
     if not project_id or not api_key:
         return {"error": "Kapa credentials not configured", "context": ""}
     
@@ -44,6 +45,8 @@ async def kapa_query(params):
         "query": question,
         "top_k": 1,  # Get top 1 most relevant chunk (fastest)
     }
+    if integration_id:
+        payload["integration_id"] = integration_id
     
     try:
         start_time = time.time()
@@ -278,18 +281,16 @@ async def end_call(websocket, params):
 FUNCTION_DEFINITIONS = [
     {
         "name": "kapa_query",
-        "description": """REQUIRED: Retrieve relevant documentation from the Deepgram knowledge base.
+        "description": """REQUIRED: Retrieve relevant documentation from the Kapa (kapa.ai) knowledge base.
         
         You MUST call this function whenever the user asks about:
-        - Deepgram features (STT, TTS, Voice Agent, etc.)
+        - Kapa (kapa.ai) features (widgets, integrations, etc.)
         - API usage or implementation
         - Pricing or plans
-        - Supported languages or models
         - Technical questions
-        - How something works
         
         This function returns context from documentation. Use the returned context to formulate your answer.
-        DO NOT answer from memory. ALWAYS call this function first to get accurate documentation context.""",
+        DO NOT answer from memory. ALWAYS call this function first to get accurate context.""",
         "parameters": {
             "type": "object",
             "properties": {

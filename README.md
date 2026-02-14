@@ -9,13 +9,14 @@
 ```
 
 
-## Sample .evn
+## Sample .env
 ```
 DEEPGRAM_API_KEY=xxx
 
 # Kapa AI
 KAPA_PROJECT_ID=xx
-KAPA_API_KEY=xxx
+KAPA_API_KEY=xx
+KAPA_INTEGRATION_ID=xx #optional
 ```
 
 ## Application Usage

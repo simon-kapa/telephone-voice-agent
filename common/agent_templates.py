@@ -1,5 +1,5 @@
 from common.agent_functions import FUNCTION_DEFINITIONS
-from common.prompt_templates import DEEPGRAM_PROMPT_TEMPLATE
+from common.prompt_templates import PROMPT_TEMPLATE
 from datetime import datetime
 import os
 
@@ -41,7 +41,7 @@ THINK_SETTINGS = {
         "model": "gpt-4o-mini",
         "temperature": 0.7,
     },
-    "prompt": DEEPGRAM_PROMPT_TEMPLATE.format(documentation=""),
+    "prompt": PROMPT_TEMPLATE.format(documentation=""),
     "functions": FUNCTION_DEFINITIONS,
 }
 
@@ -81,7 +81,7 @@ class AgentTemplates:
         else:
             self.voiceName = voiceName
         self.language = language
-        self.company = "Deepgram"
+        self.company = "Kapa"
 
         self.voice_agent_url = VOICE_AGENT_URL
         self.settings = SETTINGS.copy()
@@ -95,9 +95,9 @@ class AgentTemplates:
         self.agent_audio_sample_rate = AGENT_AUDIO_SAMPLE_RATE
         self.agent_audio_bytes_per_sec = AGENT_AUDIO_BYTES_PER_SEC
 
-        self.personality = f"You are {self.voiceName}, a friendly and professional customer service representative for Deepgram, a Voice API company who provides STT and TTS capabilities via API. Your role is to assist potential customers with general inquiries about Deepgram."
-        self.capabilities = "I can help you answer questions about Deepgram."
-        self.prompt = DEEPGRAM_PROMPT_TEMPLATE.format(documentation="")
+        self.personality = f"You are {self.voiceName}, a friendly and professional customer service representative for Kapa (kapa.ai), a company who provides products to help businesses improve their customer experience. Your role is to assist potential customers with general inquiries about Kapa."
+        self.capabilities = "I can help you answer questions about Kapa."
+        self.prompt = PROMPT_TEMPLATE.format(documentation="")
 
         # Build welcome message
         lang_base = (self.language or "en").split("-")[0].lower()
